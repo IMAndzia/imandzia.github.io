@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Rogowska — uOttawa CS, Class of 2029</title>
+<meta name="description" content="Portfolio of Anna Rogowska, Computer Science student at University of Ottawa (uOttawa) (Class of 2029). Computer vision and desktop apps in Python. Open to Summer 2027 internships.">
+<meta property="og:title" content="Anna Rogowska — Portfolio">
+<meta property="og:description" content="Projects, skills, and experience. Open to Summer 2027 internships.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Change --accent to recolor everything */
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --ink:#191c1f; --muted:#5d656f;
+    --line:#e2ded5; --accent:#0e6b62;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+       font-family:"Public Sans",system-ui,sans-serif;line-height:1.6;
+       -webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  nav{display:flex;justify-content:space-between;align-items:center;
+      gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .logo{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:600;text-decoration:none}
+  .logo b{color:var(--accent);font-weight:600}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+  .nav-links a{padding:6px 11px;color:var(--muted);text-decoration:none;font-weight:500;border-radius:999px}
+  .nav-links a:hover{color:var(--ink);background:#f0eee8}
+  .nav-links .resume{color:var(--ink);border:1px solid var(--ink);padding:6px 15px;margin-left:6px}
+  .nav-links .resume:hover{background:var(--ink);color:#fff}
+
+  .hero{padding:76px 0 64px;display:grid;
+        grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:center;
+        background:radial-gradient(ellipse 70% 90% at 88% -10%,
+          color-mix(in srgb,var(--accent) 10%,transparent),transparent 65%)}
+  .hero-text{min-width:0}
+  /* Round portrait, like LinkedIn — keep anna-rogowska.jpg beside this file */
+  .portrait{width:260px;height:260px;max-width:100%;aspect-ratio:1/1;border-radius:50%;
+            object-fit:cover;display:block;align-self:center;justify-self:center;flex:none;
+            border:3px solid #fff;
+            box-shadow:0 0 0 1px var(--line),0 18px 36px rgba(25,28,31,.13)}
+  .badge{display:inline-flex;gap:9px;align-items:center;margin:0;
+         font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;
+         letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;
+           animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-size:clamp(2.8rem,7vw,4.6rem);margin:20px 0 14px}
+  .hero h1 .accent{color:var(--accent);font-style:italic}
+  .role{font-size:clamp(1.12rem,2.6vw,1.35rem);color:var(--muted);max-width:38ch;
+        margin:0 0 8px;line-height:1.45}
+  .meta{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--muted);margin:0 0 30px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{border-radius:999px;padding:13px 26px;font-weight:600;text-decoration:none;
+       background:transparent;border:1px solid var(--ink);display:inline-block;
+       transition:transform .15s ease,background .15s ease,color .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.solid{background:var(--ink);color:#fff}
+  .btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+
+  section{padding:52px 0 4px}
+  section h2{font-size:2.1rem;margin:0 0 24px;display:flex;align-items:baseline;gap:14px}
+  section h2 .no{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;
+                 color:var(--accent);letter-spacing:.08em}
+  .about p{color:var(--muted);margin:0;max-width:58ch;font-size:1.08rem}
+  .about strong{color:var(--ink);font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        overflow:hidden;display:flex;flex-direction:column;
+        box-shadow:0 1px 2px rgba(25,28,31,.04);
+        transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(25,28,31,.09);border-color:#cfc9bc}
+  /* ADD screenshots: replace .card-art with <img src="assets/….png" alt="…"> */
+  .card-art{height:120px;display:flex;align-items:flex-end;padding:18px;
+            font-family:"Newsreader",Georgia,serif;font-style:italic;
+            font-size:2.2rem;color:rgba(255,255,255,.92);line-height:1}
+  .art-1{background:linear-gradient(150deg,#123f3a,#0e6b62 58%,#3d8b7d)}
+  .art-2{background:linear-gradient(150deg,#2c3540,#44586e 58%,#6b7f94)}
+  .art-3{background:linear-gradient(150deg,#3d2c33,#6e4453 58%,#93707c)}
+  .card img{width:100%;height:180px;object-fit:cover;display:block}
+  .card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{margin:0;font-size:1.4rem;font-weight:600;line-height:1.2}
+  .card p{margin:0;color:var(--muted);flex:1}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+  .tags li{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:500;
+           border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+  .card-links{font-weight:600;padding-top:2px;margin:0}
+  .card-links a{color:var(--accent);text-decoration:none}
+  .card-links a:hover{text-decoration:underline}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .skill h3{margin:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:.74rem;
+            font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:150px 1fr;gap:20px;
+       padding:22px 0;border-bottom:1px solid var(--line)}
+  .row .when{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;
+             letter-spacing:.08em;color:var(--muted);padding-top:4px}
+  .row h3{margin:0;font-size:1.3rem;font-weight:600}
+  .row p{margin:3px 0 0;color:var(--muted)}
+
+  .contact{margin:60px 0 44px;padding:52px clamp(24px,5vw,52px);
+           background:#191c1f;color:#f2f0ea;border-radius:20px;
+           position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;pointer-events:none;
+           background:radial-gradient(ellipse 60% 100% at 90% 0%,
+             color-mix(in srgb,var(--accent) 32%,transparent),transparent 65%)}
+  .contact h2{font-size:clamp(2.1rem,5vw,3rem);margin:0 0 10px;position:relative}
+  .contact p{color:#b9bec5;margin:0 0 28px;position:relative}
+  .contact .ctas{position:relative}
+  .contact .btn{border-color:#f2f0ea;color:#f2f0ea}
+  .contact .btn.solid{background:#f2f0ea;color:#191c1f}
+  .contact .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  footer{border-top:1px solid var(--line);padding:22px 0 36px;display:flex;
+         justify-content:space-between;gap:12px;flex-wrap:wrap;
+         color:var(--muted);font-size:.88rem}
+
+  @media (max-width:760px){
+    .row{grid-template-columns:1fr;gap:4px}
+    .hero{grid-template-columns:1fr;gap:28px;padding:48px 0 44px}
+    .portrait{order:-1;width:160px;height:160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .badge i{animation:none}
+    .card,.btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a class="logo" href="#">&lt;<b>Anna</b> /&gt;</a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#projects">Projects</a>
+      <a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <!-- Keep Anna_Rogowska_Resume.pdf in the same folder as this file -->
+      <a class="resume" href="Anna_Rogowska_Resume.pdf" download>Résumé ↓</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+    <p class="badge"><i></i> Open to Summer 2027 internships</p>
+    <h1>Hi, I'm <span class="accent">Anna Rogowska</span>.</h1>
+    <p class="role">Computer Science student building computer vision and desktop apps</p>
+    <p class="meta">University of Ottawa (uOttawa) · Class of 2029 · Ottawa, Ontario</p>
+    <div class="ctas">
+      <a class="btn solid" href="Anna_Rogowska_Resume.pdf" download>Résumé ↓</a>
+      <a class="btn" href="https://github.com/IMAndzia">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/anna-rogowska-954371325">LinkedIn ↗</a>
+    </div>
+    </div>
+    <!-- Keep anna-rogowska.jpg in the same folder as this file -->
+    <img class="portrait" src="anna-rogowska.jpg" alt="Anna Rogowska" width="800" height="800">
+  </header>
+
+  <main>
+  <section id="about" class="about">
+    <h2><span class="no">01</span>About</h2>
+    <p>I'm a second-year Computer Science student at <strong>University of Ottawa (uOttawa)</strong>,
+       Class of <strong>2029</strong>. I build computer-vision and desktop
+       apps in Python. I'm looking for a <strong>Summer 2027 internship</strong>.</p>
+  </section>
+
+  <section id="projects">
+    <h2><span class="no">02</span>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-art art-1">/01</div>
+        <div class="card-body">
+          <h3>CarCounter</h3>
+          <p>Detects, tracks, and counts vehicles in traffic footage in
+             real time — without double-counting.</p>
+          <ul class="tags"><li>Python</li><li>YOLOv8</li><li>OpenCV</li><li>SORT</li></ul>
+          <p class="card-links"><a href="https://github.com/IMAndzia/CarCounter">GitHub repo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art art-2">/02</div>
+        <div class="card-body">
+          <h3>PhotoQt</h3>
+          <p>Desktop image editor for browsing, filtering, previewing,
+             and saving edited copies.</p>
+          <ul class="tags"><li>Python</li><li>PyQt5</li><li>Pillow</li></ul>
+          <p class="card-links"><a href="https://github.com/IMAndzia/ImageEditingApp">GitHub repo ↗</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art art-3">/03</div>
+        <div class="card-body">
+          <h3>ExpenseTrackerAPP</h3>
+          <p>Desktop expense tracker that saves entries to SQLite and
+             reloads them on launch.</p>
+          <ul class="tags"><li>Python</li><li>PyQt5</li><li>SQLite</li><li>SQL</li></ul>
+          <p class="card-links"><a href="https://github.com/IMAndzia/ExpenseTrackerAPP">GitHub repo ↗</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><span class="no">03</span>Skills</h2>
+    <div class="skills">
+      <div class="skill"><h3>Languages &amp; Tools</h3>
+        <ul class="tags"><li>Python</li><li>Java</li><li>HTML/CSS</li><li>SQL</li><li>Git</li><li>Linux</li></ul></div>
+      <div class="skill"><h3>Computer Vision</h3>
+        <ul class="tags"><li>OpenCV</li><li>YOLOv8</li><li>SORT</li><li>NumPy</li></ul></div>
+      <div class="skill"><h3>Desktop, Web &amp; Data</h3>
+        <ul class="tags"><li>PyQt5</li><li>Pillow</li><li>SQLite</li><li>Supabase</li></ul></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><span class="no">04</span>Education &amp; Experience</h2>
+    <div class="rows">
+      <div class="row"><span class="when">CLASS OF 2029</span>
+        <div><h3>University of Ottawa (uOttawa)</h3><p>Computer Science · second year</p></div></div>
+      <div class="row"><span class="when">SEP 2026</span>
+        <div><h3>Riipen Labs × Autinerary Corp.</h3>
+        <p>Student Consultant — UX, onboarding &amp; accessibility research</p></div></div>
+      <div class="row"><span class="when">SEP 2026</span>
+        <div><h3>Hack the Hill III — Syllabus Sherpa</h3>
+        <p>Extracts syllabus due dates into a calendar · Java, HTML/CSS, Supabase</p></div></div>
+      <div class="row"><span class="when">JAN 2026</span>
+        <div><h3>uOttaHack 8 — Recipe Sharing App</h3>
+        <p>Full-stack recipe app with accounts &amp; comments · Java, HTML/CSS, Supabase</p></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Let's build something.</h2>
+    <p>Open to Summer 2027 internships.</p>
+    <div class="ctas">
+      <a class="btn solid" href="mailto:aniabartektym@gmail.com">aniabartektym@gmail.com</a>
+      <a class="btn" href="Anna_Rogowska_Resume.pdf" download>Résumé ↓</a>
+      <a class="btn" href="https://github.com/IMAndzia">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/anna-rogowska-954371325">LinkedIn ↗</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Anna Rogowska</span>
+    <span>HTML · CSS · JavaScript</span>
+  </footer>
+</div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+<\/script>
+</body>
+</html>
